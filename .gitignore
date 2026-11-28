@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------
+# Private user data: NEVER commit these. Keep them local only.
+# Use the *.example.* files in examples/ as templates instead.
+# ---------------------------------------------------------------
+profile.yaml
+answers.md
+applications.csv
+linkedin_applied.md
+search_preferences.md
+shortlist_*.md
+cover_letters/
+cover_letter_guide.md
+**/profile.yaml
+**/answers.md
+**/applications.csv
+
+# Browser state (cookies, sessions, saved logins)
+chrome-profile/
+**/chrome-profile/
+*.cookies
+cookies.*
+
+# Documents, resumes, screenshots
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+screenshots/
+
+# Credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+.claude/settings.local.json
+
+# Scratch and temp files
+scratch/
+tmp/
+temp/
+*.tmp
+*.bak
+*.log
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
