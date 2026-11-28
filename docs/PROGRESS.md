@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 0/7 days, 1/14 commits (7%)
+Progress: 1/7 days, 2/14 commits (14%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -9,7 +9,7 @@ Each commit is a self-contained, working step.
 
 ### Day 1: Foundation
 - [x] A: Repository, MIT license, `.gitignore` for private files, folder layout, this progress file
-- [ ] B: README (vision, how it works, safety principles, roadmap) and the three `*.example.*` files for "Alex Example"
+- [x] B: README (vision, how it works, safety principles, roadmap) and the three `*.example.*` files for "Alex Example"
 
 ### Day 2: The `apply-job` skill
 - [ ] A: Generic `apply-job` skill: step-by-step flow and checkpoint rules
@@ -41,3 +41,15 @@ Each commit is a self-contained, working step.
 - Changed: created the public repository with an MIT license; added a `.gitignore` that excludes every private data file (profile, answers, application log, shortlists, cover letters, browser profile, PDFs, screenshots, env files); added the folder layout `.claude/skills/`, `tools/`, `docs/`, `examples/`, each with a short README; added this progress file with the full 14-commit checklist.
 - Verified: `git check-ignore` confirms each private file name is ignored; staged diff passed the personal-data and credential scan.
 - Next: Day 1, Part B (README and fictional example data files).
+
+### 2026-11-28: Day 1, Part B
+- Changed: wrote the README (vision, how it works, safety principles, repository layout, roadmap); added fictional example data for "Alex Example": `examples/profile.example.yaml`, `examples/answers.example.md`, `examples/applications.example.csv`.
+- Verified: the YAML parses, the CSV has 8 columns on every row, the example files are not git-ignored while the real file names are; staged diff passed the personal-data and credential scan.
+- Next: Day 2, Part A (generic `apply-job` skill).
+
+#### Day 1 summary
+- Progress: 1/7 days, 2/14 commits.
+- `Day 1 (A): Set up repository foundation and private-data ignore rules`: public repo with MIT license, `.gitignore` for all private data, folder layout with READMEs, this checklist. Verified ignore rules with `git check-ignore` and a clean scan.
+- `Day 1 (B): Add README and fictional Alex Example data files`: README and three example files. Verified YAML and CSV parse and a clean scan.
+- Blocked: nothing.
+- Tomorrow: Day 2 (A) generic `apply-job` skill; Day 2 (B) configurable `policy:` section and `docs/CONFIGURATION.md`.

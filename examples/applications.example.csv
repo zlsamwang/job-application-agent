@@ -1,0 +1,4 @@
+date,company,role,track,link,resume_used,status,notes
+2027-01-10,Example Corp,Software Engineering Intern - Summer 2027,software,https://jobs.example.com/12345,software,submitted,EXAMPLE ROW - fictional company
+2027-01-12,Sample Analytics Inc,Data Science Intern,data,https://careers.example.org/ds-intern,general,draft,EXAMPLE ROW - stopped at a question the profile could not answer
+2027-01-15,Demo Labs,AI Research Intern,ai,https://demo.example.net/apply/987,general,skipped,EXAMPLE ROW - graduate students only

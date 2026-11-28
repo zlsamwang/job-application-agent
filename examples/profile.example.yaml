@@ -1,0 +1,76 @@
+# EXAMPLE ONLY. Fictional data for a made-up person, "Alex Example".
+# Copy this file to `profile.yaml` in the project root (git-ignored) and replace every value.
+# The agent treats this file as the ONLY source of facts about you.
+# Any value set to TODO, or any field that is missing, makes the agent stop and ask you.
+
+personal:
+  legal_first_name: Alex
+  preferred_name: Alex
+  last_name: Example
+  email: alex.example@example.com          # example.com is reserved for documentation
+  phone: "+1 555-010-0000"                 # 555-01xx numbers are fictional
+  address: 123 Example Street, Springfield, ST, 00000
+  linkedin: https://www.linkedin.com/in/alex-example
+  website: https://alex-example.example.com
+  github: https://github.com/alex-example
+
+availability:
+  willing_to_relocate: "Yes"
+  available_start: 2027-06-01
+  available_end: 2027-08-31
+  salary_expectation: Negotiable
+
+class_standing: Sophomore      # what to answer when a form asks for "class year"
+
+education:
+  - school: Example State University
+    location: Springfield, ST
+    degree: Bachelor of Science
+    major: Computer Science
+    start: 2025-08
+    end: 2029-05               # expected graduation
+    gpa: TODO                  # leave TODO if you prefer the agent to ask each time
+    coursework:
+      - Data Structures
+      - Probability and Statistics
+      - Linear Algebra
+
+experience:                    # paid work or research only; projects go under `projects`
+  - org: Example Robotics Lab
+    title: Undergraduate Research Assistant
+    location: Springfield, ST
+    start: 2026-01
+    end: present
+    bullets:
+      - Built a small data pipeline in Python to clean sensor logs for weekly lab reports.
+      - Wrote unit tests that caught three parsing bugs before a demo.
+
+projects:
+  - name: Example Budget Tracker
+    role: Solo developer
+    start: 2026-03
+    end: 2026-05
+    bullets:
+      - Web app in TypeScript for tracking shared household expenses.
+
+leadership:
+  - org: Example Coding Club
+    title: Workshop Lead
+    start: 2025-09
+    end: present
+    bullets:
+      - Ran six beginner Python workshops for about 40 students.
+
+skills:
+  languages: [Python, TypeScript, SQL]
+  tools: [Git, Linux, Playwright]
+
+certifications: []
+
+resumes:                       # paths to your local resume files (PDFs are git-ignored)
+  general: resumes/Alex_Example_Resume.pdf
+  software: resumes/Alex_Example_Resume_Software.pdf
+  data: TODO
+
+# Legal, immigration, consent and signature questions are NOT answered from this file by default:
+# the agent stops and asks you. An optional `policy:` block will be documented on Day 2.
