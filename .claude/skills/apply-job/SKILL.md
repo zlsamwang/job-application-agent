@@ -101,16 +101,35 @@ Stop immediately, explain what you see, and wait whenever any of these happen:
 | Situation | What to do |
 | --- | --- |
 | A value is `TODO`, missing, or ambiguous | Ask for the value; do not guess. |
-| Work authorization, visa or sponsorship question | Ask. Never infer an answer. |
-| Background check, drug test or reference check consent | Ask. |
-| E-signature, attestation or "equivalent to a handwritten signature" box | Ask. |
-| Terms of service, non-compete, NDA or any legal declaration | Ask. |
+| Work authorization, visa or sponsorship question | Apply `policy.work_authorization` / `policy.sponsorship_required` if set; otherwise ask. Never infer an answer. |
+| Relatives at the company, relationship with government officials | Apply `policy.relatives_at_company` / `policy.government_official_relation` if set; otherwise ask. |
+| Background check, drug test or reference check consent | Apply `policy.background_check_consent` if set; otherwise ask. |
+| E-signature, attestation or "equivalent to a handwritten signature" box | Check it only if `policy.e_signature` is `auto`; otherwise ask. |
+| Non-compete, NDA or similar agreement | Always ask, whatever the policy says. |
+| Terms of service or any other legal declaration | Ask. |
 | Salary or compensation question not covered by the profile | Ask. |
-| Voluntary self-identification (EEO, veteran, disability) | Use the profile's answers if present; otherwise ask. Never sign the form for the user. |
+| Voluntary self-identification (EEO, veteran, disability) | Use the `eeo:` answers if present; otherwise ask. Sign only if `policy.eeo_form_signature` is `auto`. |
 | Sign-in, account creation, email or SMS verification | Hand over to the user (see below). |
 | CAPTCHA or any bot-detection challenge | Hand over to the user. Never attempt it. |
 | The page looks different from what you expected | Re-read the page state and describe it. |
 | The next click would submit the application | Stop and wait for "submit" (step 7). |
+
+### The `policy:` block
+
+Legal, immigration, consent and signature questions are answered from the profile **only** when
+the user has set a matching key in the optional `policy:` block of their private `profile.yaml`.
+The default for every key is `ask`; a missing key or a missing block also means `ask`.
+
+- Match a question to a policy key only when its meaning is clear. Mixed or unusual wording
+  means ask.
+- Select only an option that exactly matches the policy answer; if none matches, ask.
+- Never derive an answer from other profile facts (for example, never guess sponsorship needs
+  from education or location).
+- List every policy answer used in the pre-submit summary.
+- `policy.notes` holds extra instructions from the user; follow them unless they conflict with
+  the golden rules above, and ask if they do.
+
+Every key is described in [`docs/CONFIGURATION.md`](../../../docs/CONFIGURATION.md).
 
 Low-risk acknowledgements (for example "I am at least 18" or "the information I provided is
 accurate") may be checked only if they are true according to the profile; mention them in the

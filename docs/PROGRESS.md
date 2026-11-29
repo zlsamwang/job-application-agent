@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 1/7 days, 3/14 commits (21%)
+Progress: 2/7 days, 4/14 commits (29%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -13,7 +13,7 @@ Each commit is a self-contained, working step.
 
 ### Day 2: The `apply-job` skill
 - [x] A: Generic `apply-job` skill: step-by-step flow and checkpoint rules
-- [ ] B: Configurable `policy:` section (default: stop and ask) and `docs/CONFIGURATION.md`
+- [x] B: Configurable `policy:` section (default: stop and ask) and `docs/CONFIGURATION.md`
 
 ### Day 3: The `find-jobs` skill and parsers
 - [ ] A: `find-jobs` skill, `tools/parse_simplify.py`, `tools/parse_speedy.py`
@@ -58,3 +58,15 @@ Each commit is a self-contained, working step.
 - Changed: added `.claude/skills/apply-job/SKILL.md`, a generic, English skill with an 8-step flow (duplicate check, read posting, fit check on dates and eligibility, resume choice, fill from profile with read-back, draft-and-approve open answers, stop before final submit, log the result), a checkpoint table (legal, immigration, consent, signature, CAPTCHA, sign-in and submit all stop and ask), account rules (no credentials in files) and generic browser tips. All personal details and personal policies from the private original were removed.
 - Verified: YAML front matter parses with `name` and `description`; every file the skill references exists in `examples/` or is marked as planned; staged diff passed the personal-data and credential scan.
 - Next: Day 2, Part B (configurable `policy:` section and `docs/CONFIGURATION.md`).
+
+### 2026-11-29: Day 2, Part B
+- Changed: added an optional `policy:` block (default `ask` for every key) and an optional `eeo:` block to `examples/profile.example.yaml`; wired both into the `apply-job` checkpoint table and added a "The `policy:` block" section to the skill (clear-meaning match only, exact option match, never derive answers from other facts, list every policy answer before submit; NDAs and non-competes always ask); added `docs/CONFIGURATION.md` describing every profile, answers and log field.
+- Verified: the example profile parses; every `policy` key defaults to `ask`; every `policy` and `eeo` key and every top-level profile key is documented in `docs/CONFIGURATION.md`; every `policy.*` reference in the skill and docs is a real key; the skill's relative link resolves; staged diff passed the personal-data and credential scan.
+- Next: Day 3, Part A (`find-jobs` skill, `tools/parse_simplify.py`, `tools/parse_speedy.py`).
+
+#### Day 2 summary
+- Progress: 2/7 days, 4/14 commits.
+- `Day 2 (A): Add generic apply-job skill with checkpoint rules` (commit `0b1a670`): 8-step apply flow, checkpoint table, account rules, generic browser tips. Verified front matter parses and a clean scan.
+- `Day 2 (B): Add configurable policy block and configuration guide` (this commit): `policy:` and `eeo:` blocks defaulting to `ask`, skill rules for applying them, `docs/CONFIGURATION.md`. Verified YAML parses, all keys documented and cross-referenced, clean scan.
+- Blocked: nothing.
+- Tomorrow: Day 3 (A) `find-jobs` skill and the two job-list parsers; Day 3 (B) fake fixtures and unit tests for both parsers.

@@ -72,5 +72,30 @@ resumes:                       # paths to your local resume files (PDFs are git-
   software: resumes/Alex_Example_Resume_Software.pdf
   data: TODO
 
-# Legal, immigration, consent and signature questions are NOT answered from this file by default:
-# the agent stops and asks you. An optional `policy:` block will be documented on Day 2.
+# Voluntary self-identification (EEO). Optional. Use the exact wording you want selected,
+# "Decline to answer", or ask (the agent stops and asks you). See docs/CONFIGURATION.md.
+eeo:
+  gender: ask
+  race_ethnicity: ask
+  hispanic_or_latino: ask
+  veteran_status: ask
+  disability_status: ask
+
+# ---------------------------------------------------------------------------------------------
+# policy: OPTIONAL standing answers for legal, immigration, consent and signature questions.
+#
+# Default for every key is `ask`: the agent stops and asks you each time. This is the safe choice.
+# Only replace `ask` with a fixed answer if YOU have decided that answer is always true for you.
+# These answers are legal statements made in your name; the agent never chooses them for you.
+# Keys that are missing are treated as `ask`. See docs/CONFIGURATION.md for every key.
+# ---------------------------------------------------------------------------------------------
+policy:
+  work_authorization: ask          # "Are you legally authorized to work in <country>?"
+  sponsorship_required: ask        # "Will you now or in the future require sponsorship?"
+  relatives_at_company: ask        # "Do you have relatives employed by this company?"
+  background_check_consent: ask    # background check, drug test, reference check consent
+  e_signature: ask                 # "equivalent to a handwritten signature" boxes
+  eeo_form_signature: ask          # signature box at the bottom of self-identification forms
+  non_compete_or_nda: ask          # recommended: always ask
+  government_official_relation: ask
+  notes: ""                        # free text the agent should know, e.g. "never answer salary"

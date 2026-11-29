@@ -6,7 +6,7 @@ skills plus small helper scripts.
 
 > Work in progress, built in public over 7 days. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
-**Progress: 1/7 days, 3/14 commits (21%)**
+**Progress: 2/7 days, 4/14 commits (29%)**
 
 ## Vision
 
@@ -39,7 +39,8 @@ It is not a "mass apply" bot. It is a careful assistant for one application at a
 - **No guessing.** Missing or `TODO` values mean "stop and ask", never "make something up".
 - **Legal questions belong to you.** By default the agent stops on sponsorship, work authorization,
   background-check consent, e-signatures and similar questions. Any standing answers you choose
-  to give it live in an optional `policy:` block in your own private profile.
+  to give it live in an optional `policy:` block in your own private profile
+  (see [docs/CONFIGURATION.md](docs/CONFIGURATION.md)).
 - **No CAPTCHA solving.** hCaptcha, reCAPTCHA and similar challenges are always completed by you.
 - **No stored passwords.** Credentials are never written to files; when needed they are read from
   an environment variable at runtime.
@@ -61,7 +62,7 @@ examples/         fictional "Alex Example" data files to copy and edit
 | Day | Focus | Status |
 | --- | --- | --- |
 | 1 | Foundation: repo, ignore rules, README, example data | done |
-| 2 | `apply-job` skill and configurable `policy:` section | in progress |
+| 2 | `apply-job` skill and configurable `policy:` section | done |
 | 3 | `find-jobs` skill, job-list parsers and their tests | planned |
 | 4 | Browser runtime: Chrome launcher and Playwright-over-CDP helpers | planned |
 | 5 | ATS playbooks (Workday, iCIMS, SuccessFactors, Greenhouse) and helpers | planned |
