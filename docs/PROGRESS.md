@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 1/7 days, 2/14 commits (14%)
+Progress: 1/7 days, 3/14 commits (21%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -12,7 +12,7 @@ Each commit is a self-contained, working step.
 - [x] B: README (vision, how it works, safety principles, roadmap) and the three `*.example.*` files for "Alex Example"
 
 ### Day 2: The `apply-job` skill
-- [ ] A: Generic `apply-job` skill: step-by-step flow and checkpoint rules
+- [x] A: Generic `apply-job` skill: step-by-step flow and checkpoint rules
 - [ ] B: Configurable `policy:` section (default: stop and ask) and `docs/CONFIGURATION.md`
 
 ### Day 3: The `find-jobs` skill and parsers
@@ -53,3 +53,8 @@ Each commit is a self-contained, working step.
 - `Day 1 (B): Add README and fictional Alex Example data files`: README and three example files. Verified YAML and CSV parse and a clean scan.
 - Blocked: nothing.
 - Tomorrow: Day 2 (A) generic `apply-job` skill; Day 2 (B) configurable `policy:` section and `docs/CONFIGURATION.md`.
+
+### 2026-11-29: Day 2, Part A
+- Changed: added `.claude/skills/apply-job/SKILL.md`, a generic, English skill with an 8-step flow (duplicate check, read posting, fit check on dates and eligibility, resume choice, fill from profile with read-back, draft-and-approve open answers, stop before final submit, log the result), a checkpoint table (legal, immigration, consent, signature, CAPTCHA, sign-in and submit all stop and ask), account rules (no credentials in files) and generic browser tips. All personal details and personal policies from the private original were removed.
+- Verified: YAML front matter parses with `name` and `description`; every file the skill references exists in `examples/` or is marked as planned; staged diff passed the personal-data and credential scan.
+- Next: Day 2, Part B (configurable `policy:` section and `docs/CONFIGURATION.md`).
