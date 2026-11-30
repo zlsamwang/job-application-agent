@@ -6,7 +6,7 @@ skills plus small helper scripts.
 
 > Work in progress, built in public over 7 days. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
-**Progress: 2/7 days, 4/14 commits (29%)**
+**Progress: 2/7 days, 5/14 commits (36%)**
 
 ## Vision
 
@@ -23,7 +23,7 @@ It is not a "mass apply" bot. It is a careful assistant for one application at a
 1. **Your data stays local.** You keep a private `profile.yaml` (facts about you) and `answers.md`
    (approved answers to common questions). Both are git-ignored. Fictional templates live in
    [`examples/`](examples/).
-2. **Find jobs** (`find-jobs` skill, planned for Day 3). Helper scripts parse public internship
+2. **Find jobs** ([`find-jobs` skill](.claude/skills/find-jobs/SKILL.md)). Helper scripts parse public internship
    lists, filter by location, remote status and class year, drop graduate-only roles and skip
    jobs you have already applied to. The result is a shortlist for you to review.
 3. **Apply** ([`apply-job` skill](.claude/skills/apply-job/SKILL.md)). You give the agent one posting URL. It opens
@@ -63,7 +63,7 @@ examples/         fictional "Alex Example" data files to copy and edit
 | --- | --- | --- |
 | 1 | Foundation: repo, ignore rules, README, example data | done |
 | 2 | `apply-job` skill and configurable `policy:` section | done |
-| 3 | `find-jobs` skill, job-list parsers and their tests | planned |
+| 3 | `find-jobs` skill, job-list parsers and their tests | in progress |
 | 4 | Browser runtime: Chrome launcher and Playwright-over-CDP helpers | planned |
 | 5 | ATS playbooks (Workday, iCIMS, SuccessFactors, Greenhouse) and helpers | planned |
 | 6 | `SAFETY.md`, personal-data scanner, CI workflow | planned |

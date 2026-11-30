@@ -1,7 +1,24 @@
 # tools
 
-Helper scripts used by the skills. Planned contents:
+Helper scripts used by the skills. They use only the Python standard library (3.10+), read local
+files and never touch the network.
 
-- `parse_simplify.py`, `parse_speedy.py`: parse public internship lists into a filtered shortlist.
+| Script | Purpose |
+| --- | --- |
+| [`parse_simplify.py`](parse_simplify.py) | Parse a local copy of a SimplifyJobs internship list README into a filtered shortlist. |
+| [`parse_speedy.py`](parse_speedy.py) | Parse a local copy of a SpeedyApply job list README into a filtered shortlist. |
+| [`joblists.py`](joblists.py) | Shared model, filters (location, remote, class year, graduate-only, closed), de-duplication against your applied list, and table/CSV/JSON output. |
+
+Example:
+
+```
+python -X utf8 tools/parse_simplify.py path/to/README.md     --location Chicago --remote --class-year sophomore --applied applications.csv
+```
+
+Run either parser with `--help` for every option. See the
+[`find-jobs` skill](../.claude/skills/find-jobs/SKILL.md) for how they fit into a search.
+
+Planned:
+
 - `browser/`: launch a dedicated Chrome profile and attach to it over CDP with Playwright.
 - `check_no_secrets.py`: scan staged changes for personal data and credentials.

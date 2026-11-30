@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 2/7 days, 4/14 commits (29%)
+Progress: 2/7 days, 5/14 commits (36%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -16,7 +16,7 @@ Each commit is a self-contained, working step.
 - [x] B: Configurable `policy:` section (default: stop and ask) and `docs/CONFIGURATION.md`
 
 ### Day 3: The `find-jobs` skill and parsers
-- [ ] A: `find-jobs` skill, `tools/parse_simplify.py`, `tools/parse_speedy.py`
+- [x] A: `find-jobs` skill, `tools/parse_simplify.py`, `tools/parse_speedy.py`
 - [ ] B: Fake fixtures and unit tests for both parsers
 
 ### Day 4: Browser runtime
@@ -70,3 +70,9 @@ Each commit is a self-contained, working step.
 - `Day 2 (B): Add configurable policy block and configuration guide` (this commit): `policy:` and `eeo:` blocks defaulting to `ask`, skill rules for applying them, `docs/CONFIGURATION.md`. Verified YAML parses, all keys documented and cross-referenced, clean scan.
 - Blocked: nothing.
 - Tomorrow: Day 3 (A) `find-jobs` skill and the two job-list parsers; Day 3 (B) fake fixtures and unit tests for both parsers.
+
+### 2026-11-30: Day 3, Part A
+- Changed: added `.claude/skills/find-jobs/SKILL.md`, a generic, read-only skill (read the user's own preferences, parse public lists locally, limited web search, rate limits, per-posting checks, shortlist table; never LinkedIn or Handshake, stop on CAPTCHAs). Added `tools/parse_simplify.py` (HTML tables, emoji markers, `↳` rows, multi-location cells) and `tools/parse_speedy.py` (Markdown tables, columns found by header name), sharing `tools/joblists.py`: location and remote filters, class-year filter, graduate-only and closed exclusion, de-duplication against a CSV or text applied list, track sorting, Markdown/CSV/JSON output. Added `pyproject.toml` with the ruff lint settings.
+- Verified: ran both parsers on small throwaway fake lists covering every filter (location, `--remote`, `--class-year`, `--applied`, closed, graduate-only, `--category`, all three output formats, and Python isolated mode `-I`); spot-checked that "Senior Engineer Intern" and "Undergraduate" are not misread as class-year or graduate-only; `ruff check tools/` passes; staged diff passed the personal-data and credential scan.
+- Next: Day 3, Part B (committed fake fixtures and unit tests for both parsers).
+
