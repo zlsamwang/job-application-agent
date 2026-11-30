@@ -15,7 +15,8 @@ Example:
 python -X utf8 tools/parse_simplify.py path/to/README.md     --location Chicago --remote --class-year sophomore --applied applications.csv
 ```
 
-Run either parser with `--help` for every option. See the
+Run either parser with `--help` for every option. Unit tests live in [`../tests/`](../tests/) and use only
+fake fixture files. See the
 [`find-jobs` skill](../.claude/skills/find-jobs/SKILL.md) for how they fit into a search.
 
 Planned:

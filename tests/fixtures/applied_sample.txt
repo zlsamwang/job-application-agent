@@ -1,0 +1,4 @@
+# FAKE FIXTURE: one entry per line, "Company | Role", or a company name alone to skip all its roles.
+Example Corp | Software Engineering Intern
+- Demo Labs - Machine Learning Intern
+Quant Co

@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 2/7 days, 5/14 commits (36%)
+Progress: 3/7 days, 6/14 commits (43%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -17,7 +17,7 @@ Each commit is a self-contained, working step.
 
 ### Day 3: The `find-jobs` skill and parsers
 - [x] A: `find-jobs` skill, `tools/parse_simplify.py`, `tools/parse_speedy.py`
-- [ ] B: Fake fixtures and unit tests for both parsers
+- [x] B: Fake fixtures and unit tests for both parsers
 
 ### Day 4: Browser runtime
 - [ ] A: `tools/browser/` PowerShell Chrome launcher (remote-debugging port, dedicated profile) and docs
@@ -75,4 +75,17 @@ Each commit is a self-contained, working step.
 - Changed: added `.claude/skills/find-jobs/SKILL.md`, a generic, read-only skill (read the user's own preferences, parse public lists locally, limited web search, rate limits, per-posting checks, shortlist table; never LinkedIn or Handshake, stop on CAPTCHAs). Added `tools/parse_simplify.py` (HTML tables, emoji markers, `↳` rows, multi-location cells) and `tools/parse_speedy.py` (Markdown tables, columns found by header name), sharing `tools/joblists.py`: location and remote filters, class-year filter, graduate-only and closed exclusion, de-duplication against a CSV or text applied list, track sorting, Markdown/CSV/JSON output. Added `pyproject.toml` with the ruff lint settings.
 - Verified: ran both parsers on small throwaway fake lists covering every filter (location, `--remote`, `--class-year`, `--applied`, closed, graduate-only, `--category`, all three output formats, and Python isolated mode `-I`); spot-checked that "Senior Engineer Intern" and "Undergraduate" are not misread as class-year or graduate-only; `ruff check tools/` passes; staged diff passed the personal-data and credential scan.
 - Next: Day 3, Part B (committed fake fixtures and unit tests for both parsers).
+
+### 2026-11-30: Day 3, Part B
+- Changed: added `tests/fixtures/` with fake, clearly labeled sample lists in the SimplifyJobs and SpeedyApply formats (fictional companies, `example.*` URLs) and fake applied lists in CSV and text form; added `tests/test_joblists.py`, `tests/test_parse_simplify.py` and `tests/test_parse_speedy.py` (52 tests covering cell cleaning, link choice, track classification, graduate-only and class-year detection, location and remote matching, applied-list loading and matching, the full filter pipeline, all output formats and both command lines); added `requirements-dev.txt` (pytest, ruff) and pytest settings in `pyproject.toml`; added a Development section to the README.
+- Fixed: `load_applied` treated a text list as CSV when its first line merely mentioned "Company,"; it now checks for a real `company` CSV header column. Found by the new tests.
+- Verified: `python -m pytest` passes (52 passed); `python -m ruff check .` passes; the fixture files are not git-ignored; staged diff passed the personal-data and credential scan.
+- Next: Day 4, Part A (`tools/browser/` PowerShell Chrome launcher and docs).
+
+#### Day 3 summary
+- Progress: 3/7 days, 6/14 commits.
+- `Day 3 (A): Add find-jobs skill and SimplifyJobs/SpeedyApply list parsers` (commit `e62df81`): read-only `find-jobs` skill; `parse_simplify.py` and `parse_speedy.py` on a shared `joblists.py` with location, remote, class-year, graduate-only, closed and applied-list filters and table/CSV/JSON output; ruff settings. Verified by running both parsers over every filter on throwaway fake lists, ruff, and a clean scan.
+- `Day 3 (B): Add parser fixtures and unit tests` (this commit): fake fixtures, 52 unit tests, dev requirements, one parser bug fixed. Verified all tests and lint pass and a clean scan.
+- Blocked: nothing.
+- Tomorrow: Day 4 (A) PowerShell Chrome launcher with a remote-debugging port and a dedicated profile, plus docs; Day 4 (B) Playwright-over-CDP helper library, requirements file and tests for its pure functions.
 

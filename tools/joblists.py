@@ -167,8 +167,9 @@ def load_applied(path: str | Path) -> set[tuple[str, str]]:
     """
     text = Path(path).read_text(encoding="utf-8-sig")
     pairs: set[tuple[str, str]] = set()
-    first = text.splitlines()[0].lower() if text.strip() else ""
-    if "company" in first and "," in first:
+    first = text.splitlines()[0] if text.strip() else ""
+    header = [cell.strip().lower() for cell in next(csv.reader([first]), [])]
+    if "company" in header:  # a real CSV header, not just a line mentioning "company"
         for row in csv.DictReader(io.StringIO(text)):
             company = normalize_key(row.get("company", "") or "")
             if company:
