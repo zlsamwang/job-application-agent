@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 3/7 days, 6/14 commits (43%)
+Progress: 3/7 days, 7/14 commits (50%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -20,7 +20,7 @@ Each commit is a self-contained, working step.
 - [x] B: Fake fixtures and unit tests for both parsers
 
 ### Day 4: Browser runtime
-- [ ] A: `tools/browser/` PowerShell Chrome launcher (remote-debugging port, dedicated profile) and docs
+- [x] A: `tools/browser/` PowerShell Chrome launcher (remote-debugging port, dedicated profile) and docs
 - [ ] B: Python Playwright-over-CDP helper library, requirements file, tests for pure functions
 
 ### Day 5: ATS playbooks
@@ -89,3 +89,7 @@ Each commit is a self-contained, working step.
 - Blocked: nothing.
 - Tomorrow: Day 4 (A) PowerShell Chrome launcher with a remote-debugging port and a dedicated profile, plus docs; Day 4 (B) Playwright-over-CDP helper library, requirements file and tests for its pure functions.
 
+### 2026-12-01: Day 4, Part A
+- Changed: added `tools/browser/start-chrome.ps1`, a PowerShell launcher that starts a visible Chrome with a remote-debugging port bound to `127.0.0.1` and a dedicated, git-ignored profile directory (`<repo>/chrome-profile` by default); it auto-detects `chrome.exe`, reuses an already running debug Chrome instead of starting a second one, waits for the port with a timeout, and has a `-DryRun` mode. Added `tools/browser/README.md` (usage, options, macOS/Linux equivalent, why a dedicated profile, safety notes, troubleshooting) and pointed the `apply-job` skill and `tools/README.md` at it.
+- Verified: the script parses with no errors in Windows PowerShell 5.1; `-DryRun` prints the expected command line; an out-of-range `-Port` and a missing `-ChromePath` both fail with clear errors; a real launch on port 9333 with a throwaway profile opened the port and `/json/version` answered, a second run reused it, and the test browser was closed afterwards; staged diff passed the personal-data and credential scan.
+- Next: Day 4, Part B (Playwright-over-CDP helper library, requirements file, tests for pure functions).

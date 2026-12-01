@@ -146,7 +146,8 @@ pre-submit summary.
 ## Working with the browser
 
 - Use a dedicated Chrome profile with remote debugging, and attach with Playwright over CDP.
-  The launcher and helpers in `tools/browser/` (planned for Day 4) do this for you.
+  Start it with `tools/browser/start-chrome.ps1` (see `tools/browser/README.md`); Python helpers
+  for attaching are planned for Day 4, Part B.
 - Prefer condition-based waits over fixed sleeps, and prefer `domcontentloaded` over
   `networkidle` on pages that keep background requests open.
 - Many dropdowns are custom widgets, not native `<select>` elements: open them, then pick the

@@ -19,7 +19,10 @@ Run either parser with `--help` for every option. Unit tests live in [`../tests/
 fake fixture files. See the
 [`find-jobs` skill](../.claude/skills/find-jobs/SKILL.md) for how they fit into a search.
 
+Browser runtime: [`browser/`](browser/) starts a visible Chrome with a remote-debugging port and a
+dedicated profile (`start-chrome.ps1`). See [`browser/README.md`](browser/README.md).
+
 Planned:
 
-- `browser/`: launch a dedicated Chrome profile and attach to it over CDP with Playwright.
+- `browser/` Python helpers: attach to that Chrome over CDP with Playwright.
 - `check_no_secrets.py`: scan staged changes for personal data and credentials.
