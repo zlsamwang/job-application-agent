@@ -146,8 +146,10 @@ pre-submit summary.
 ## Working with the browser
 
 - Use a dedicated Chrome profile with remote debugging, and attach with Playwright over CDP.
-  Start it with `tools/browser/start-chrome.ps1` (see `tools/browser/README.md`); Python helpers
-  for attaching are planned for Day 4, Part B.
+  Start it with `tools/browser/start-chrome.ps1`, then use `tools/browser/cdp_helpers.py`
+  (`attach`, `list_fields`, `fill_by_label`, `read_values`); see `tools/browser/README.md`.
+- Start every page with one `list_fields` call instead of probing fields one by one, and use
+  `read_values` for the review before the user decides to submit.
 - Prefer condition-based waits over fixed sleeps, and prefer `domcontentloaded` over
   `networkidle` on pages that keep background requests open.
 - Many dropdowns are custom widgets, not native `<select>` elements: open them, then pick the

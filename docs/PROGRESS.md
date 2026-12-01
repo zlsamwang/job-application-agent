@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 3/7 days, 7/14 commits (50%)
+Progress: 4/7 days, 8/14 commits (57%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -21,7 +21,7 @@ Each commit is a self-contained, working step.
 
 ### Day 4: Browser runtime
 - [x] A: `tools/browser/` PowerShell Chrome launcher (remote-debugging port, dedicated profile) and docs
-- [ ] B: Python Playwright-over-CDP helper library, requirements file, tests for pure functions
+- [x] B: Python Playwright-over-CDP helper library, requirements file, tests for pure functions
 
 ### Day 5: ATS playbooks
 - [ ] A: `docs/ats/` playbooks for Workday, iCIMS, SAP SuccessFactors, Greenhouse
@@ -93,3 +93,15 @@ Each commit is a self-contained, working step.
 - Changed: added `tools/browser/start-chrome.ps1`, a PowerShell launcher that starts a visible Chrome with a remote-debugging port bound to `127.0.0.1` and a dedicated, git-ignored profile directory (`<repo>/chrome-profile` by default); it auto-detects `chrome.exe`, reuses an already running debug Chrome instead of starting a second one, waits for the port with a timeout, and has a `-DryRun` mode. Added `tools/browser/README.md` (usage, options, macOS/Linux equivalent, why a dedicated profile, safety notes, troubleshooting) and pointed the `apply-job` skill and `tools/README.md` at it.
 - Verified: the script parses with no errors in Windows PowerShell 5.1; `-DryRun` prints the expected command line; an out-of-range `-Port` and a missing `-ChromePath` both fail with clear errors; a real launch on port 9333 with a throwaway profile opened the port and `/json/version` answered, a second run reused it, and the test browser was closed afterwards; staged diff passed the personal-data and credential scan.
 - Next: Day 4, Part B (Playwright-over-CDP helper library, requirements file, tests for pure functions).
+
+### 2026-12-01: Day 4, Part B
+- Changed: added `tools/browser/cdp_helpers.py`: `attach` (context manager that connects to the debug Chrome over CDP and leaves the window open), `open_page`, `list_fields` (one round-trip listing every visible input, select and textarea with label, type, value and a `required` flag; password values masked), `fill_by_label` and `fill_many_by_label` (exact label match, native selects by exact option text, read-back after every write), `read_values`, `screenshot` (sanitized names in the git-ignored `screenshots/` folder) and `password_from_env` (`JOB_AGENT_PASSWORD`, never a file). Added `tools/browser/requirements.txt` (Playwright), `tests/test_cdp_helpers.py`, and usage docs in `tools/browser/README.md`; pointed the `apply-job` skill at the helpers.
+- Verified: `python -m pytest` passes (99 passed: 52 parser tests and 47 helper tests). The two browser tests drove a headless Chrome with a throwaway profile over CDP against a fake form: labels and required flags read correctly, hidden and submit inputs ignored, fills read back, the password value never appeared in any listing, "Name" did not match "Last Name", an inexact select option and a truncated value both raised. With Playwright blocked, the browser test is skipped and the rest pass. `python -m ruff check .` passes; no headless Chrome was left running; staged diff passed the personal-data and credential scan.
+- Next: Day 5, Part A (`docs/ats/` playbooks for Workday, iCIMS, SAP SuccessFactors and Greenhouse).
+
+#### Day 4 summary
+- Progress: 4/7 days, 8/14 commits.
+- `Day 4 (A): Add PowerShell Chrome launcher with remote debugging and dedicated profile` (commit `bb8169a`): `start-chrome.ps1` (port bound to 127.0.0.1, dedicated git-ignored profile, reuse of a running debug Chrome, `-DryRun`) and `tools/browser/README.md`. Verified parse, dry run, error cases and a real launch on a test port.
+- `Day 4 (B): Add Playwright-over-CDP helper library with read-back and tests` (this commit): `cdp_helpers.py`, its requirements file, 47 tests including a headless-Chrome run on a fake form. Verified all 99 tests and lint pass and a clean scan.
+- Blocked: nothing.
+- Tomorrow: Day 5 (A) ATS playbooks for Workday, iCIMS, SAP SuccessFactors and Greenhouse; Day 5 (B) reusable browser helpers for those patterns, with tests.

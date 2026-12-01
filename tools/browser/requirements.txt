@@ -1,0 +1,4 @@
+# Browser runtime for tools/browser/cdp_helpers.py.
+# After installing, no extra browser download is needed: the helpers attach to your installed
+# Chrome started by start-chrome.ps1.
+playwright>=1.40

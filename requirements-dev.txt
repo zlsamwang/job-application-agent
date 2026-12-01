@@ -1,3 +1,4 @@
-# Development tools: tests and lint. The scripts in tools/ need only the Python standard library.
+# Development tools: tests and lint. The parsers in tools/ need only the Python standard library;
+# the browser helpers need tools/browser/requirements.txt (their browser tests skip without it).
 pytest>=8
 ruff>=0.5
