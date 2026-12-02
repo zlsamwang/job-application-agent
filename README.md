@@ -6,7 +6,7 @@ skills plus small helper scripts.
 
 > Work in progress, built in public over 7 days. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
-**Progress: 4/7 days, 8/14 commits (57%)**
+**Progress: 4/7 days, 9/14 commits (64%)**
 
 ## Vision
 
@@ -54,7 +54,7 @@ It is not a "mass apply" bot. It is a careful assistant for one application at a
 .claude/skills/   Claude Code skills (apply-job, find-jobs)
 tools/            helper scripts (job-list parsers, browser runtime, scanner)
 tests/            unit tests and fake fixture files
-docs/             progress log, configuration and safety docs, ATS playbooks
+docs/             progress log, configuration and safety docs, ATS playbooks (docs/ats/)
 examples/         fictional "Alex Example" data files to copy and edit
 ```
 
@@ -75,7 +75,7 @@ python -m ruff check .    # lint
 | 2 | `apply-job` skill and configurable `policy:` section | done |
 | 3 | `find-jobs` skill, job-list parsers and their tests | done |
 | 4 | Browser runtime: Chrome launcher and Playwright-over-CDP helpers | done |
-| 5 | ATS playbooks (Workday, iCIMS, SuccessFactors, Greenhouse) and helpers | planned |
+| 5 | ATS playbooks (Workday, iCIMS, SuccessFactors, Greenhouse) and helpers | in progress |
 | 6 | `SAFETY.md`, personal-data scanner, CI workflow | planned |
 | 7 | Final docs, changelog, contributing guide, release v0.1.0 | planned |
 

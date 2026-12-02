@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 4/7 days, 8/14 commits (57%)
+Progress: 4/7 days, 9/14 commits (64%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -24,7 +24,7 @@ Each commit is a self-contained, working step.
 - [x] B: Python Playwright-over-CDP helper library, requirements file, tests for pure functions
 
 ### Day 5: ATS playbooks
-- [ ] A: `docs/ats/` playbooks for Workday, iCIMS, SAP SuccessFactors, Greenhouse
+- [x] A: `docs/ats/` playbooks for Workday, iCIMS, SAP SuccessFactors, Greenhouse
 - [ ] B: Reusable browser helpers for the documented patterns, with tests
 
 ### Day 6: Safety and quality
@@ -105,3 +105,8 @@ Each commit is a self-contained, working step.
 - `Day 4 (B): Add Playwright-over-CDP helper library with read-back and tests` (this commit): `cdp_helpers.py`, its requirements file, 47 tests including a headless-Chrome run on a fake form. Verified all 99 tests and lint pass and a clean scan.
 - Blocked: nothing.
 - Tomorrow: Day 5 (A) ATS playbooks for Workday, iCIMS, SAP SuccessFactors and Greenhouse; Day 5 (B) reusable browser helpers for those patterns, with tests.
+
+### 2026-12-02: Day 5, Part A
+- Changed: added `docs/ats/` with an index of shared patterns (state probe first, custom and lazy-loaded dropdowns, iframes, unreliable resume parsing, changing ids, hidden duplicates, role-based button clicks, condition waits, dependent values that reset) and four playbooks: `workday.md`, `icims.md`, `successfactors.md`, `greenhouse.md`. Each covers the entry flow, quirks, exact-match option pitfalls and the steps a human must do (CAPTCHAs, sign-in and account creation, legal, immigration, consent and signature questions, final submit). The notes were sanitized from private working notes: no employer names, personal answers or account details. The Greenhouse playbook is written as generic guidance to check, since the private notes had little Greenhouse detail. Pointed the `apply-job` skill and `docs/README.md` at the playbooks.
+- Verified: every relative Markdown link in `docs/ats/`, `docs/README.md` and the skill resolves; every playbook has the four sections (entry flow, quirks, exact-match pitfalls, human steps); `python -m pytest` and `python -m ruff check .` still pass; staged diff passed the personal-data and credential scan.
+- Next: Day 5, Part B (reusable browser helpers for these patterns, with tests).

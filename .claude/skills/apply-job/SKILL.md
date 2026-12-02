@@ -161,7 +161,8 @@ pre-submit summary.
 - Some ATS pages render the form inside an iframe; find the right frame before querying fields.
 - Click buttons by their element role, not by text alone, so a "Submit" label in a progress bar
   is not mistaken for the real button.
-- Detailed, per-ATS notes will live in `docs/ats/` (planned for Day 5).
+- Before the first page of a known system, read its playbook in `docs/ats/` (Workday, iCIMS,
+  SAP SuccessFactors, Greenhouse): entry flow, quirks, exact-match pitfalls and human steps.
 
 ## Learning from new sites
 
