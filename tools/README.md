@@ -21,7 +21,9 @@ fake fixture files. See the
 
 Browser runtime: [`browser/`](browser/) starts a visible Chrome with a remote-debugging port and a
 dedicated profile (`start-chrome.ps1`), and `cdp_helpers.py` attaches to it with Playwright to
-list fields, fill by label and read values back. The browser helpers are the only part that needs
+list fields, fill by label and read values back; `ats_helpers.py` adds the ATS patterns from
+[`../docs/ats/`](../docs/ats/README.md) (state probe, exact custom dropdowns, lazy lists, iCIMS widgets,
+iframes, guarded button clicks). The browser helpers are the only part that needs
 a third-party package (`browser/requirements.txt`). See [`browser/README.md`](browser/README.md).
 
 Planned:

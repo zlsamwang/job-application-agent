@@ -163,6 +163,9 @@ pre-submit summary.
   is not mistaken for the real button.
 - Before the first page of a known system, read its playbook in `docs/ats/` (Workday, iCIMS,
   SAP SuccessFactors, Greenhouse): entry flow, quirks, exact-match pitfalls and human steps.
+  `tools/browser/ats_helpers.py` implements those patterns: run `page_status` before every
+  action, use `pick_custom_option`, `type_and_pick` or `icims_pick` for custom dropdowns, and
+  `click_button` for buttons (it refuses submit-like buttons until the user has confirmed).
 
 ## Learning from new sites
 

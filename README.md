@@ -6,7 +6,7 @@ skills plus small helper scripts.
 
 > Work in progress, built in public over 7 days. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
-**Progress: 4/7 days, 9/14 commits (64%)**
+**Progress: 5/7 days, 10/14 commits (71%)**
 
 ## Vision
 
@@ -75,7 +75,7 @@ python -m ruff check .    # lint
 | 2 | `apply-job` skill and configurable `policy:` section | done |
 | 3 | `find-jobs` skill, job-list parsers and their tests | done |
 | 4 | Browser runtime: Chrome launcher and Playwright-over-CDP helpers | done |
-| 5 | ATS playbooks (Workday, iCIMS, SuccessFactors, Greenhouse) and helpers | in progress |
+| 5 | ATS playbooks (Workday, iCIMS, SuccessFactors, Greenhouse) and helpers | done |
 | 6 | `SAFETY.md`, personal-data scanner, CI workflow | planned |
 | 7 | Final docs, changelog, contributing guide, release v0.1.0 | planned |
 

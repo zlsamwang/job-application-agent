@@ -44,6 +44,10 @@ required questions vary. Treat each note as "check for this", never as "assume t
     hear about us?" answer resets its "Please specify" follow-up), and returning to an earlier
     step can clear checkboxes. Read the whole page back before moving on.
 
+[`tools/browser/ats_helpers.py`](../../tools/browser/ats_helpers.py) implements these patterns
+(`page_status`, `pick_custom_option`, `type_and_pick`, `icims_pick`, `frame_with`,
+`click_button`, `find_resets`, `wait_until`); see [`tools/browser/README.md`](../../tools/browser/README.md).
+
 ## Steps a human must always do
 
 These are the same on every system and are enforced by the `apply-job` checkpoint table:

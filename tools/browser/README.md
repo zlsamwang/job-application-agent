@@ -79,16 +79,44 @@ with attach(url_part="careers") as page:          # most recent tab whose URL co
 
 Labels match **exactly** after normalizing whitespace, case and `*`, `:` or "(required)"
 markers, so `"Name"` never fills "Last Name". Checkboxes, radio buttons, file uploads and custom
-(non-`<select>`) dropdowns are deliberately not handled by `fill_by_label`; ATS-specific helpers
-for them follow on Day 5. The helpers never click submit and never touch CAPTCHAs.
+(non-`<select>`) dropdowns are deliberately not handled by `fill_by_label`; use the ATS helpers
+below for them. The helpers never click submit and never touch CAPTCHAs.
 
 If a site needs a password and you choose not to type it yourself in the window, set
 `JOB_AGENT_PASSWORD` for the current shell session only, without echoing it to the screen.
 Never put it in a file, a script or your shell history.
 
+## ATS helpers
+
+`ats_helpers.py` implements the patterns from the playbooks in [`docs/ats/`](../../docs/ats/README.md):
+
+```python
+from ats_helpers import detect_ats, page_status, pick_custom_option, frame_with, icims_pick
+from cdp_helpers import attach
+
+with attach(url_part="myworkdayjobs") as page:
+    print(detect_ats(page.url), page_status(page))       # probe first, every time
+    pick_custom_option(page, "button[aria-label^='Country']", "United States of America")
+```
+
+| Function | What it does |
+| --- | --- |
+| `detect_ats(url)`, `playbook_for(url)` | Which system (`workday`, `icims`, `successfactors`, `greenhouse`) a URL belongs to, by host name only, and the path of its playbook. |
+| `page_status(page)` | State probe across all frames: `submitted`, `closed`, `captcha`, up to five validation `errors`, URL and title. Run it before every action. |
+| `wait_until(scope, js, timeout_ms)` | Condition-based wait; returns `False` on timeout instead of raising. |
+| `frame_with(page, selector=..., url_contains=...)` | The iframe that holds a form (iCIMS, embedded Greenhouse boards). |
+| `pick_custom_option(scope, opener, wanted)` | Open a custom dropdown, click the option whose **full text** equals `wanted`, and check the read-back. "Male" never picks "Female". |
+| `type_and_pick(scope, input, query, wanted, press_enter=False)` | Type key by key into a search-then-select field (lazy-loaded options), then pick exactly. |
+| `icims_pick(frame, field_id, text)` | The iCIMS `icimsDropdown` widget: open if closed, type into its search box, click `li[title=text]`, read back. |
+| `click_button(scope, name, user_confirmed=False)` | Click the one visible *button* with that exact name, never plain text in a progress bar. Submit-like names ("Submit", "Finish", a bare "Apply") raise `ConfirmationRequired` unless the user confirmed in the conversation. |
+| `find_resets(before, after)` | Compare two `read_values` snapshots to find answers a page cleared (dependent questions, step resets). |
+| `month_year(value)`, `suffix_selector(suffix)`, `icims_selectors(id)` | Pure helpers: `MM/YYYY` dates, `[id$=...]` selectors for renumbered rows, iCIMS widget selectors. |
+
 Tests: `tests/test_cdp_helpers.py` covers the pure functions without a browser. Two more tests
 drive a **headless** Chrome with a throwaway profile and a fake form; they run when Playwright
-and Chrome are installed and are skipped otherwise.
+and Chrome are installed and are skipped otherwise. `tests/test_ats_helpers.py` does the same
+for the ATS helpers, with one headless test over a fake page that has a custom dropdown, a
+lazy-loaded list, an iCIMS-style widget in an iframe and a progress bar containing "Submit".
 
 ## Why a dedicated profile
 

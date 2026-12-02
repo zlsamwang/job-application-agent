@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 4/7 days, 9/14 commits (64%)
+Progress: 5/7 days, 10/14 commits (71%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -25,7 +25,7 @@ Each commit is a self-contained, working step.
 
 ### Day 5: ATS playbooks
 - [x] A: `docs/ats/` playbooks for Workday, iCIMS, SAP SuccessFactors, Greenhouse
-- [ ] B: Reusable browser helpers for the documented patterns, with tests
+- [x] B: Reusable browser helpers for the documented patterns, with tests
 
 ### Day 6: Safety and quality
 - [ ] A: `docs/SAFETY.md` and `tools/check_no_secrets.py` with tests
@@ -110,3 +110,15 @@ Each commit is a self-contained, working step.
 - Changed: added `docs/ats/` with an index of shared patterns (state probe first, custom and lazy-loaded dropdowns, iframes, unreliable resume parsing, changing ids, hidden duplicates, role-based button clicks, condition waits, dependent values that reset) and four playbooks: `workday.md`, `icims.md`, `successfactors.md`, `greenhouse.md`. Each covers the entry flow, quirks, exact-match option pitfalls and the steps a human must do (CAPTCHAs, sign-in and account creation, legal, immigration, consent and signature questions, final submit). The notes were sanitized from private working notes: no employer names, personal answers or account details. The Greenhouse playbook is written as generic guidance to check, since the private notes had little Greenhouse detail. Pointed the `apply-job` skill and `docs/README.md` at the playbooks.
 - Verified: every relative Markdown link in `docs/ats/`, `docs/README.md` and the skill resolves; every playbook has the four sections (entry flow, quirks, exact-match pitfalls, human steps); `python -m pytest` and `python -m ruff check .` still pass; staged diff passed the personal-data and credential scan.
 - Next: Day 5, Part B (reusable browser helpers for these patterns, with tests).
+
+### 2026-12-02: Day 5, Part B
+- Changed: added `tools/browser/ats_helpers.py` with helpers for the playbook patterns: `detect_ats` and `playbook_for` (by host name only), `page_status` (submitted, closed, CAPTCHA and validation errors across all frames), `wait_until`, `frame_with`, `pick_custom_option` (exact full-text option match with read-back), `type_and_pick` (key-by-key typing for lazy-loaded lists), `icims_pick`, `click_button` (by role and exact name; refuses submit-like buttons unless the user confirmed), `find_resets`, and pure helpers `month_year`, `suffix_selector`, `icims_selectors`. Added `tests/test_ats_helpers.py`; moved the headless-Chrome fixture into `tests/conftest.py` so both browser test files share it. Documented the helpers in `tools/browser/README.md`, `tools/README.md`, `docs/ats/README.md` and the `apply-job` skill.
+- Verified: `python -m pytest` passes (144 passed: 99 earlier tests and 45 new ones). The new browser test drove a headless Chrome with a throwaway profile over a fake page: "Male" was picked without touching "Female" and an inexact option raised and closed the list; a lazy list loaded only on key events and the exact school was picked; an iCIMS-style widget inside an iframe was found and set, and a partial title raised; "Save and Continue" was clicked by role while the progress-bar "Submit" text was ignored; `click_button("Submit")` raised `ConfirmationRequired` until `user_confirmed=True`, after which `page_status` reported submitted. `python -m ruff check .` passes; no headless Chrome was left running; staged diff passed the personal-data and credential scan.
+- Next: Day 6, Part A (`docs/SAFETY.md` and `tools/check_no_secrets.py` with tests).
+
+#### Day 5 summary
+- Progress: 5/7 days, 10/14 commits.
+- `Day 5 (A): Add ATS playbooks for Workday, iCIMS, SuccessFactors and Greenhouse` (commit `ff5c2dd`): `docs/ats/` index of shared patterns and four playbooks (entry flow, quirks, exact-match pitfalls, human steps), sanitized from private notes. Verified links, required sections, tests, lint and a clean scan.
+- `Day 5 (B): Add ATS browser helpers for playbook patterns with tests` (this commit): `ats_helpers.py`, 45 tests including a headless-Chrome run on a fake page, shared Chrome fixture, docs. Verified all 144 tests and lint pass and a clean scan.
+- Blocked: nothing.
+- Tomorrow: Day 6 (A) `docs/SAFETY.md` and `tools/check_no_secrets.py` with tests; Day 6 (B) pre-commit hook sample and a GitHub Actions workflow running lint, tests and the scanner.

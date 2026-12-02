@@ -5,11 +5,7 @@ Playwright and a local Chrome are available (they use a headless Chrome with a t
 profile and a fake form) and are skipped otherwise.
 """
 
-import shutil
 import socket
-import subprocess
-import time
-from pathlib import Path
 
 import pytest
 from cdp_helpers import (
@@ -219,44 +215,6 @@ FAKE_FORM = """
   <button type="submit">Submit</button>
 </form>
 """
-
-
-def _find_chrome() -> str | None:
-    for c in (
-        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
-        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    ):
-        if Path(c).exists():
-            return c
-    return shutil.which("google-chrome") or shutil.which("chrome") or shutil.which("chromium")
-
-
-@pytest.fixture
-def headless_debug_chrome(tmp_path):
-    pytest.importorskip("playwright.sync_api")
-    exe = _find_chrome()
-    if not exe:
-        pytest.skip("Chrome not installed")
-    port = free_port()
-    proc = subprocess.Popen(
-        [exe, "--headless=new", f"--remote-debugging-port={port}",
-         f"--user-data-dir={tmp_path / 'profile'}", "--no-first-run", "about:blank"],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
-    try:
-        deadline = time.time() + 20
-        while time.time() < deadline and not is_port_open(port):
-            time.sleep(0.2)
-        if not is_port_open(port):
-            pytest.skip("headless Chrome did not open its debug port")
-        yield port
-    finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            proc.kill()
 
 
 def test_browser_fill_and_read_back(headless_debug_chrome, tmp_path):
