@@ -100,6 +100,11 @@ Plain lines match case-insensitively; lines starting with `re:` are regular expr
 silently skipped. Findings are printed with the matched value masked. A line that contains
 `check-no-secrets: allow` is skipped; use it only for false positives you have reviewed.
 
+To run it automatically, install the sample hook with
+`git config --local core.hooksPath tools/hooks` (see [`tools/hooks/`](../tools/hooks/README.md)).
+CI runs the generic checks on every tracked file for every push; only your local hook knows your
+personal terms.
+
 The scanner is a safety net, not a guarantee. It cannot recognize every way personal data can be
 written, so still read your diff before you commit.
 

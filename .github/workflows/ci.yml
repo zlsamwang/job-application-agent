@@ -1,0 +1,48 @@
+# Lint, tests and the personal-data scanner on every push and pull request.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: lint, tests, scanner (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            tools/browser/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt -r tools/browser/requirements.txt
+
+      - name: Lint (ruff)
+        run: python -m ruff check .
+
+      - name: Scan every tracked file for private files, credentials, emails and phone numbers
+        # CI has no personal terms (they are private); the generic checks still run.
+        run: python tools/check_no_secrets.py --all
+
+      - name: Unit tests
+        # The browser tests use the runner's preinstalled Google Chrome in headless mode.
+        run: python -m pytest -ra

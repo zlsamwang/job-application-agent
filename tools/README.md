@@ -20,6 +20,9 @@ Run either parser with `--help` for every option. Unit tests live in [`../tests/
 fake fixture files. See the
 [`find-jobs` skill](../.claude/skills/find-jobs/SKILL.md) for how they fit into a search.
 
+Git hooks: [`hooks/`](hooks/README.md) has a sample `pre-commit` hook that runs the scanner and
+ruff before every commit.
+
 Browser runtime: [`browser/`](browser/) starts a visible Chrome with a remote-debugging port and a
 dedicated profile (`start-chrome.ps1`), and `cdp_helpers.py` attaches to it with Playwright to
 list fields, fill by label and read values back; `ats_helpers.py` adds the ATS patterns from

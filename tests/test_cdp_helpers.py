@@ -188,6 +188,7 @@ def test_readback_masks_secret_keys():
         ("workday step 2", "workday_step_2.png"),
         ("../../etc/passwd", "passwd.png"),
         ("..\\..\\x", "x.png"),
+        ("shots\\step 1/final page", "final_page.png"),
         ("review.png", "review.png"),
         ("", "page.png"),
         ("***", "page.png"),

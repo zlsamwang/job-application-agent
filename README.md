@@ -6,7 +6,9 @@ skills plus small helper scripts.
 
 > Work in progress, built in public over 7 days. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
-**Progress: 5/7 days, 11/14 commits (79%)**
+[![CI](https://github.com/zlsamwang/job-application-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/zlsamwang/job-application-agent/actions/workflows/ci.yml)
+
+**Progress: 6/7 days, 12/14 commits (86%)**
 
 ## Vision
 
@@ -68,7 +70,12 @@ python -m pip install -r tools/browser/requirements.txt   # optional: Playwright
 python -m pytest          # unit tests, using only fake fixtures in tests/fixtures/
 python -m ruff check .    # lint
 python tools/check_no_secrets.py --require-terms   # scan staged changes (see docs/SAFETY.md)
+git config --local core.hooksPath tools/hooks       # run the scanner and lint before every commit
 ```
+
+The sample [pre-commit hook](tools/hooks/README.md) needs your private, git-ignored
+`.personal-terms.txt`. [CI](.github/workflows/ci.yml) runs lint, the scanner (generic checks) and
+all tests, including the headless-Chrome browser tests, on Python 3.10 and 3.13 for every push.
 
 ## Roadmap
 
@@ -79,7 +86,7 @@ python tools/check_no_secrets.py --require-terms   # scan staged changes (see do
 | 3 | `find-jobs` skill, job-list parsers and their tests | done |
 | 4 | Browser runtime: Chrome launcher and Playwright-over-CDP helpers | done |
 | 5 | ATS playbooks (Workday, iCIMS, SuccessFactors, Greenhouse) and helpers | done |
-| 6 | `SAFETY.md`, personal-data scanner, CI workflow | in progress |
+| 6 | `SAFETY.md`, personal-data scanner, pre-commit hook, CI workflow | done |
 | 7 | Final docs, changelog, contributing guide, release v0.1.0 | planned |
 
 ## License

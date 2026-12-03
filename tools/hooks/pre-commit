@@ -1,0 +1,66 @@
+#!/bin/sh
+# Sample git pre-commit hook for job-application-agent.
+#
+# Runs the personal-data and credential scanner on the staged changes, then ruff on the staged
+# Python files. Optionally runs the unit tests (set JOB_AGENT_HOOK_TESTS=1).
+#
+# Install (from the repository root), either:
+#   git config --local core.hooksPath tools/hooks      # use this folder's hooks
+# or copy it:
+#   cp tools/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+#
+# The scanner needs your private terms in .personal-terms.txt (git-ignored) or in the
+# JOB_AGENT_SCAN_TERMS environment variable; see docs/SAFETY.md. Without them the commit is
+# blocked. To run only the generic checks, set JOB_AGENT_HOOK_NO_TERMS=1 (not recommended).
+# Bypassing the hook with `git commit --no-verify` skips every check: don't.
+
+set -u
+
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+
+if command -v python3 >/dev/null 2>&1 && python3 -c "" >/dev/null 2>&1; then
+    py=python3
+elif command -v python >/dev/null 2>&1; then
+    py=python
+else
+    echo "pre-commit: Python not found; cannot run tools/check_no_secrets.py" >&2
+    exit 1
+fi
+
+require_terms="--require-terms"
+if [ "${JOB_AGENT_HOOK_NO_TERMS:-0}" = "1" ]; then
+    require_terms=""
+    echo "pre-commit: JOB_AGENT_HOOK_NO_TERMS=1, personal terms are not required" >&2
+fi
+
+echo "pre-commit: scanning staged changes for personal data and credentials"
+# shellcheck disable=SC2086
+if ! "$py" -X utf8 tools/check_no_secrets.py $require_terms; then
+    echo "pre-commit: commit blocked by tools/check_no_secrets.py (see docs/SAFETY.md)" >&2
+    exit 1
+fi
+
+staged_py=$(git diff --cached --name-only --diff-filter=ACMR -- '*.py')
+if [ -n "$staged_py" ]; then
+    if "$py" -m ruff --version >/dev/null 2>&1; then
+        echo "pre-commit: ruff check on staged Python files"
+        # shellcheck disable=SC2086
+        if ! printf '%s\n' "$staged_py" | xargs "$py" -m ruff check; then
+            echo "pre-commit: commit blocked by ruff" >&2
+            exit 1
+        fi
+    else
+        echo "pre-commit: ruff not installed, skipping lint (pip install -r requirements-dev.txt)" >&2
+    fi
+fi
+
+if [ "${JOB_AGENT_HOOK_TESTS:-0}" = "1" ]; then
+    echo "pre-commit: running unit tests"
+    if ! "$py" -m pytest -q; then
+        echo "pre-commit: commit blocked by failing tests" >&2
+        exit 1
+    fi
+fi
+
+exit 0

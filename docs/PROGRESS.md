@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 5/7 days, 11/14 commits (79%)
+Progress: 6/7 days, 12/14 commits (86%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -29,7 +29,7 @@ Each commit is a self-contained, working step.
 
 ### Day 6: Safety and quality
 - [x] A: `docs/SAFETY.md` and `tools/check_no_secrets.py` with tests
-- [ ] B: Pre-commit hook sample and GitHub Actions workflow (lint, tests, scanner)
+- [x] B: Pre-commit hook sample and GitHub Actions workflow (lint, tests, scanner)
 
 ### Day 7: Polish and release
 - [ ] A: Final README (Mermaid architecture, quick start, config reference, fictional example run, FAQ, limitations, roadmap)
@@ -127,3 +127,15 @@ Each commit is a self-contained, working step.
 - Changed: added `docs/SAFETY.md` (human-in-the-loop checkpoint table, what the tool never does, terms-of-service and ethics notes, keeping data private, scanner usage, reporting problems). Added `tools/check_no_secrets.py`, the pre-commit scan as a real script: it checks the lines added in the staged diff (or `--all` tracked files, or given files) for private files even when force-added, well-known token formats, literal values assigned to secret-like names (placeholders, env lookups and code references are not reported), real-looking emails and phone numbers (example domains, GitHub no-reply addresses and 555 numbers allowed), and the user's own terms from a private, git-ignored `.personal-terms.txt` or the `JOB_AGENT_SCAN_TERMS` variable. Matches are masked in the output; `--require-terms` fails when no terms are loaded. Added `tests/test_check_no_secrets.py`, ignored `.personal-terms.txt`, and linked the new files from the README, `docs/README.md` and `tools/README.md`.
 - Verified: `python -m pytest` passes (223 passed: 144 earlier tests and 79 new ones, including a throwaway git repository where only newly added lines are reported and a force-added `profile.yaml` is caught); `python -m ruff check .` passes; `check_no_secrets.py --all` with a private terms list is clean on every tracked file, and the same list flags the private source profile (masked output, file not copied); the checkpoint table matches the `apply-job` skill; staged diff passed the scanner and the manual personal-data and credential grep.
 - Next: Day 6, Part B (pre-commit hook sample and GitHub Actions workflow running lint, tests and the scanner).
+### 2026-12-03: Day 6, Part B
+- Changed: added `.github/workflows/ci.yml` (on every push, pull request and manual run; Python 3.10 and 3.13 on Ubuntu; read-only permissions; installs dev and browser requirements, then runs `ruff check .`, `check_no_secrets.py --all` and `pytest`, with the browser tests using the runner's preinstalled Chrome headless). Added the sample hook `tools/hooks/pre-commit` (runs the scanner with `--require-terms` on the staged changes and ruff on staged Python files; optional tests with `JOB_AGENT_HOOK_TESTS=1`) with `tools/hooks/README.md`, and `tests/test_pre_commit_hook.py`, which runs the hook in a throwaway repository. Added a CI badge and hook instructions to the README, and linked the hook from `docs/SAFETY.md` and `tools/README.md`.
+- Fixed: `screenshot_path` (Day 4) now treats both `/` and `\` as separators on every platform. On Linux a Windows-style name such as `..\..\x` became `page.png` instead of `x.png`; still safe, but inconsistent. Found by the first CI run, on a temporary branch that was deleted afterwards and never merged; a new test covers mixed separators.
+- Verified: `python -m pytest` passes locally (228 passed, including 4 hook tests); `python -m ruff check .` passes; the pre-check CI run passed lint, the scanner and 226 of 227 tests on both Python versions, with the browser tests running rather than skipped, and the one failure is the separator bug fixed here; this commit itself went through the installed pre-commit hook with a private terms list, and its staged diff passed the scanner and the manual personal-data and credential grep.
+- Next: Day 7, Part A (final README: Mermaid architecture, quick start, configuration reference, fictional example run, FAQ, limitations, roadmap).
+
+#### Day 6 summary
+- Progress: 6/7 days, 12/14 commits.
+- `Day 6 (A): Add safety guide and personal-data scanner with tests` (commit `a8902cd`): `docs/SAFETY.md` and `tools/check_no_secrets.py` (private files, token formats, literal secret assignments, real-looking emails and phones, private terms; masked output) with 79 tests. Verified all tests, lint, a clean `--all` scan with private terms, and a clean staged scan.
+- `Day 6 (B): Add pre-commit hook sample and CI workflow` (this commit): CI workflow running lint, scanner and tests on Python 3.10 and 3.13; sample pre-commit hook with tests; a cross-platform fix in `screenshot_path` found by CI. Verified 228 tests and lint locally, a pre-check CI run, and the hook on this commit.
+- Blocked: nothing.
+- Tomorrow: Day 7 (A) final README and consistent docs; Day 7 (B) `CHANGELOG.md`, `CONTRIBUTING.md`, repository description and topics, release `v0.1.0`.

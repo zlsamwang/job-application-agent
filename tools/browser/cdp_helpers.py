@@ -204,9 +204,11 @@ def screenshot_path(name: str, directory: str | os.PathLike[str] = "screenshots"
     """Return a safe ``.png`` path inside ``directory`` (git-ignored by default).
 
     The name is reduced to letters, digits, dot, dash and underscore, so it can never escape
-    the directory.
+    the directory. Forward and back slashes both count as path separators on every platform,
+    so the result is the same on Windows, macOS and Linux.
     """
-    stem = _UNSAFE_FILE_CHARS.sub("_", Path(str(name)).stem).strip("._") or "page"
+    base = str(name).replace("\\", "/").rsplit("/", 1)[-1]
+    stem = _UNSAFE_FILE_CHARS.sub("_", Path(base).stem).strip("._") or "page"
     return Path(directory) / f"{stem[:80]}.png"
 
 
