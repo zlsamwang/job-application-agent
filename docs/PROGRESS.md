@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 5/7 days, 10/14 commits (71%)
+Progress: 5/7 days, 11/14 commits (79%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -28,7 +28,7 @@ Each commit is a self-contained, working step.
 - [x] B: Reusable browser helpers for the documented patterns, with tests
 
 ### Day 6: Safety and quality
-- [ ] A: `docs/SAFETY.md` and `tools/check_no_secrets.py` with tests
+- [x] A: `docs/SAFETY.md` and `tools/check_no_secrets.py` with tests
 - [ ] B: Pre-commit hook sample and GitHub Actions workflow (lint, tests, scanner)
 
 ### Day 7: Polish and release
@@ -122,3 +122,8 @@ Each commit is a self-contained, working step.
 - `Day 5 (B): Add ATS browser helpers for playbook patterns with tests` (this commit): `ats_helpers.py`, 45 tests including a headless-Chrome run on a fake page, shared Chrome fixture, docs. Verified all 144 tests and lint pass and a clean scan.
 - Blocked: nothing.
 - Tomorrow: Day 6 (A) `docs/SAFETY.md` and `tools/check_no_secrets.py` with tests; Day 6 (B) pre-commit hook sample and a GitHub Actions workflow running lint, tests and the scanner.
+
+### 2026-12-03: Day 6, Part A
+- Changed: added `docs/SAFETY.md` (human-in-the-loop checkpoint table, what the tool never does, terms-of-service and ethics notes, keeping data private, scanner usage, reporting problems). Added `tools/check_no_secrets.py`, the pre-commit scan as a real script: it checks the lines added in the staged diff (or `--all` tracked files, or given files) for private files even when force-added, well-known token formats, literal values assigned to secret-like names (placeholders, env lookups and code references are not reported), real-looking emails and phone numbers (example domains, GitHub no-reply addresses and 555 numbers allowed), and the user's own terms from a private, git-ignored `.personal-terms.txt` or the `JOB_AGENT_SCAN_TERMS` variable. Matches are masked in the output; `--require-terms` fails when no terms are loaded. Added `tests/test_check_no_secrets.py`, ignored `.personal-terms.txt`, and linked the new files from the README, `docs/README.md` and `tools/README.md`.
+- Verified: `python -m pytest` passes (223 passed: 144 earlier tests and 79 new ones, including a throwaway git repository where only newly added lines are reported and a force-added `profile.yaml` is caught); `python -m ruff check .` passes; `check_no_secrets.py --all` with a private terms list is clean on every tracked file, and the same list flags the private source profile (masked output, file not copied); the checkpoint table matches the `apply-job` skill; staged diff passed the scanner and the manual personal-data and credential grep.
+- Next: Day 6, Part B (pre-commit hook sample and GitHub Actions workflow running lint, tests and the scanner).

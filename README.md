@@ -6,7 +6,7 @@ skills plus small helper scripts.
 
 > Work in progress, built in public over 7 days. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
-**Progress: 5/7 days, 10/14 commits (71%)**
+**Progress: 5/7 days, 11/14 commits (79%)**
 
 ## Vision
 
@@ -48,6 +48,8 @@ It is not a "mass apply" bot. It is a careful assistant for one application at a
 - **Private by default.** All personal data files are git-ignored, and every commit is scanned for
   personal data and credentials.
 
+The full list of checkpoints, ethics notes and scanner usage is in [docs/SAFETY.md](docs/SAFETY.md).
+
 ## Repository layout
 
 ```
@@ -65,6 +67,7 @@ python -m pip install -r requirements-dev.txt
 python -m pip install -r tools/browser/requirements.txt   # optional: Playwright for browser tests
 python -m pytest          # unit tests, using only fake fixtures in tests/fixtures/
 python -m ruff check .    # lint
+python tools/check_no_secrets.py --require-terms   # scan staged changes (see docs/SAFETY.md)
 ```
 
 ## Roadmap
@@ -76,7 +79,7 @@ python -m ruff check .    # lint
 | 3 | `find-jobs` skill, job-list parsers and their tests | done |
 | 4 | Browser runtime: Chrome launcher and Playwright-over-CDP helpers | done |
 | 5 | ATS playbooks (Workday, iCIMS, SuccessFactors, Greenhouse) and helpers | done |
-| 6 | `SAFETY.md`, personal-data scanner, CI workflow | planned |
+| 6 | `SAFETY.md`, personal-data scanner, CI workflow | in progress |
 | 7 | Final docs, changelog, contributing guide, release v0.1.0 | planned |
 
 ## License

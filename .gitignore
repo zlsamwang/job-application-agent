@@ -35,6 +35,8 @@ screenshots/
 *.pem
 *.key
 credentials*.json
+# Private scan terms for tools/check_no_secrets.py (your real name, address, ...)
+.personal-terms.txt
 .claude/settings.local.json
 
 # Scratch and temp files

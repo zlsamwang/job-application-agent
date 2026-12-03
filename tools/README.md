@@ -7,6 +7,7 @@ files and never touch the network.
 | --- | --- |
 | [`parse_simplify.py`](parse_simplify.py) | Parse a local copy of a SimplifyJobs internship list README into a filtered shortlist. |
 | [`parse_speedy.py`](parse_speedy.py) | Parse a local copy of a SpeedyApply job list README into a filtered shortlist. |
+| [`check_no_secrets.py`](check_no_secrets.py) | Scan staged changes (or all tracked files) for private files, credentials, real-looking emails and phone numbers, and your own private terms. See [`../docs/SAFETY.md`](../docs/SAFETY.md#the-personal-data-scanner). |
 | [`joblists.py`](joblists.py) | Shared model, filters (location, remote, class year, graduate-only, closed), de-duplication against your applied list, and table/CSV/JSON output. |
 
 Example:
@@ -25,6 +26,3 @@ list fields, fill by label and read values back; `ats_helpers.py` adds the ATS p
 [`../docs/ats/`](../docs/ats/README.md) (state probe, exact custom dropdowns, lazy lists, iCIMS widgets,
 iframes, guarded button clicks). The browser helpers are the only part that needs
 a third-party package (`browser/requirements.txt`). See [`browser/README.md`](browser/README.md).
-
-Planned:
-- `check_no_secrets.py`: scan staged changes for personal data and credentials.
