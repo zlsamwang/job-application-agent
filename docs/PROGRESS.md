@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 6/7 days, 13/14 commits (93%)
+Progress: 7/7 days, 14/14 commits (100%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -33,7 +33,7 @@ Each commit is a self-contained, working step.
 
 ### Day 7: Polish and release
 - [x] A: Final README (Mermaid architecture, quick start, config reference, fictional example run, FAQ, limitations, roadmap)
-- [ ] B: `CHANGELOG.md`, `CONTRIBUTING.md`, repo description and topics, release `v0.1.0`
+- [x] B: `CHANGELOG.md`, `CONTRIBUTING.md`, repo description and topics, release `v0.1.0`
 
 ## Log
 
@@ -144,3 +144,15 @@ Each commit is a self-contained, working step.
 - Changed: rewrote the README as the final project page: table of contents, a Mermaid architecture diagram (private data, skills, tools, visible Chrome over CDP, ATS sites, scanner), a six-step quick start (install, copy the example files, enable the hook, find jobs, start Chrome, apply), a configuration reference for every data file and environment variable, a fully fictional example run (Workday-style flow with sign-in, resume-parse fix, a `policy: ask` stop, an approved draft answer, a CAPTCHA handed to the user and an explicit "submit"), an FAQ, limitations and a roadmap with ideas after v0.1.0. Made `PROGRESS.md` a link in `docs/README.md`.
 - Verified: every relative Markdown link and heading anchor in the repository resolves (checked with a throwaway script); every environment variable, option and file name in the README matches the code (`JOB_AGENT_PASSWORD`, `JOB_AGENT_SCAN_TERMS` with `;`, `JOB_AGENT_HOOK_TESTS`, parser flags from `--help`, launcher parameters); `python -m pytest` and `python -m ruff check .` pass; staged diff passed the scanner and the manual personal-data and credential grep.
 - Next: Day 7, Part B (`CHANGELOG.md`, `CONTRIBUTING.md`, repository description and topics, release `v0.1.0`).
+
+### 2026-12-04: Day 7, Part B
+- Changed: added `CHANGELOG.md` (Keep a Changelog format, full `0.1.0` entry with every feature and the two pre-release fixes) and `CONTRIBUTING.md` (non-negotiable safety rules, development setup, the same checks as CI, test and docs expectations, good first contributions, how to report bugs and safety problems with fictional data only). Set the package version to `0.1.0` in `pyproject.toml`; linked the changelog, contributing guide and release from the README and marked the build plan done; kept the existing repository description and set repository topics; release `v0.1.0` is tagged on this commit and published once CI passes on it.
+- Verified: `python -m pytest` passes (228 passed); `python -m ruff check .` passes; `check_no_secrets.py --all` is clean; every relative Markdown link and heading anchor resolves; staged diff passed the scanner with the private terms list and the manual personal-data and credential grep.
+- Next: nothing. The 7-day plan is complete; no further runs are needed.
+
+#### Day 7 summary
+- Progress: 7/7 days, 14/14 commits (100%).
+- `Day 7 (A): Write final README with architecture, quick start and example run` (commit `8099fb9`): final README with a Mermaid architecture diagram, quick start, configuration reference, a fully fictional example run, FAQ, limitations and roadmap. Verified links, anchors and every documented option against the code, tests, lint and a clean scan.
+- `Day 7 (B): Add changelog and contributing guide for v0.1.0` (this commit): `CHANGELOG.md`, `CONTRIBUTING.md`, version `0.1.0`, README and progress marked complete, repository topics, release `v0.1.0`. Verified 228 tests, lint, a clean full scan and a clean staged scan.
+- Blocked: nothing.
+- Tomorrow: nothing; the project is complete.

@@ -7,8 +7,10 @@ skills plus small helper scripts.
 [![CI](https://github.com/zlsamwang/job-application-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/zlsamwang/job-application-agent/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Progress: 6/7 days, 13/14 commits (93%)**. Built in public over 7 days; see the
-[build log](docs/PROGRESS.md).
+**Progress: 7/7 days, 14/14 commits (100%)**. Built in public over 7 days; see the
+[build log](docs/PROGRESS.md). Latest release:
+[v0.1.0](https://github.com/zlsamwang/job-application-agent/releases/tag/v0.1.0)
+([changelog](CHANGELOG.md)).
 
 ## Contents
 
@@ -276,7 +278,8 @@ git config --local core.hooksPath tools/hooks       # run the scanner and lint b
 The sample [pre-commit hook](tools/hooks/README.md) needs your private, git-ignored
 `.personal-terms.txt`. [CI](.github/workflows/ci.yml) runs lint, the scanner (generic checks) and
 all tests, including the headless-Chrome browser tests, on Python 3.10 and 3.13 for every push.
-The browser tests are skipped when Playwright or Chrome is not available.
+The browser tests are skipped when Playwright or Chrome is not available. See
+[CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## FAQ
 
@@ -338,7 +341,7 @@ Build plan (7 days, 14 commits):
 | 4 | Browser runtime: Chrome launcher and Playwright-over-CDP helpers | done |
 | 5 | ATS playbooks (Workday, iCIMS, SuccessFactors, Greenhouse) and helpers | done |
 | 6 | `SAFETY.md`, personal-data scanner, pre-commit hook, CI workflow | done |
-| 7 | Final docs, changelog, contributing guide, release v0.1.0 | in progress |
+| 7 | Final docs, changelog, contributing guide, release v0.1.0 | done |
 
 Ideas after v0.1.0:
 
@@ -349,4 +352,4 @@ Ideas after v0.1.0:
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).

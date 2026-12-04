@@ -1,6 +1,6 @@
 [project]
 name = "job-application-agent"
-version = "0.0.0"
+version = "0.1.0"
 description = "Human-in-the-loop AI agent skills and helper scripts for finding internships and filling job applications."
 requires-python = ">=3.10"
 license = { text = "MIT" }
