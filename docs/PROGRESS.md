@@ -1,6 +1,6 @@
 # Build progress
 
-Progress: 6/7 days, 12/14 commits (86%)
+Progress: 6/7 days, 13/14 commits (93%)
 
 This project is built in public over 7 days, two commits per day (Part A, then Part B).
 Each commit is a self-contained, working step.
@@ -32,7 +32,7 @@ Each commit is a self-contained, working step.
 - [x] B: Pre-commit hook sample and GitHub Actions workflow (lint, tests, scanner)
 
 ### Day 7: Polish and release
-- [ ] A: Final README (Mermaid architecture, quick start, config reference, fictional example run, FAQ, limitations, roadmap)
+- [x] A: Final README (Mermaid architecture, quick start, config reference, fictional example run, FAQ, limitations, roadmap)
 - [ ] B: `CHANGELOG.md`, `CONTRIBUTING.md`, repo description and topics, release `v0.1.0`
 
 ## Log
@@ -139,3 +139,8 @@ Each commit is a self-contained, working step.
 - `Day 6 (B): Add pre-commit hook sample and CI workflow` (this commit): CI workflow running lint, scanner and tests on Python 3.10 and 3.13; sample pre-commit hook with tests; a cross-platform fix in `screenshot_path` found by CI. Verified 228 tests and lint locally, a pre-check CI run, and the hook on this commit.
 - Blocked: nothing.
 - Tomorrow: Day 7 (A) final README and consistent docs; Day 7 (B) `CHANGELOG.md`, `CONTRIBUTING.md`, repository description and topics, release `v0.1.0`.
+
+### 2026-12-04: Day 7, Part A
+- Changed: rewrote the README as the final project page: table of contents, a Mermaid architecture diagram (private data, skills, tools, visible Chrome over CDP, ATS sites, scanner), a six-step quick start (install, copy the example files, enable the hook, find jobs, start Chrome, apply), a configuration reference for every data file and environment variable, a fully fictional example run (Workday-style flow with sign-in, resume-parse fix, a `policy: ask` stop, an approved draft answer, a CAPTCHA handed to the user and an explicit "submit"), an FAQ, limitations and a roadmap with ideas after v0.1.0. Made `PROGRESS.md` a link in `docs/README.md`.
+- Verified: every relative Markdown link and heading anchor in the repository resolves (checked with a throwaway script); every environment variable, option and file name in the README matches the code (`JOB_AGENT_PASSWORD`, `JOB_AGENT_SCAN_TERMS` with `;`, `JOB_AGENT_HOOK_TESTS`, parser flags from `--help`, launcher parameters); `python -m pytest` and `python -m ruff check .` pass; staged diff passed the scanner and the manual personal-data and credential grep.
+- Next: Day 7, Part B (`CHANGELOG.md`, `CONTRIBUTING.md`, repository description and topics, release `v0.1.0`).
