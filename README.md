@@ -254,6 +254,7 @@ Agent:  The page shows "Application submitted". Logged to applications.csv:
 
 ```
 .claude/skills/        Claude Code skills: apply-job, find-jobs
+AGENTS.md              entry point for other AI agents (Codex, Cursor, ...)
 tools/                 job-list parsers, personal-data scanner
 tools/browser/         Chrome launcher, Playwright-over-CDP and ATS helpers
 tools/hooks/           sample pre-commit hook
@@ -304,6 +305,13 @@ out of scope on purpose.
 The parsers read the SimplifyJobs and SpeedyApply list formats. The apply flow is generic and
 works on any form, with playbooks and helpers for Workday, iCIMS, SAP SuccessFactors and
 Greenhouse.
+
+**Does it only work with Claude Code?**
+The skills were built and tested with Claude Code, which loads them from `.claude/skills/`
+automatically. They are plain Markdown with no agent-specific tool names, so other local coding
+agents (for example OpenAI Codex or Cursor) can follow them: [`AGENTS.md`](AGENTS.md) points them
+to the right skill and repeats the hard rules. A chat-only assistant in a web page cannot run the
+scripts or drive your local Chrome. The helper scripts are plain Python and work on their own.
 
 **Do I need Windows?**
 Only the launcher script is PowerShell. On macOS or Linux, start Chrome with the same flags by

@@ -6,7 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- `AGENTS.md`: entry point for AI agents other than Claude Code (for example OpenAI Codex or
+  Cursor). It maps each request to the matching skill, repeats the hard safety rules and lists the
+  helper scripts.
+- README: FAQ entry on using other agents; `AGENTS.md` in the repository layout.
 
 ## [0.1.0] - 2026-12-04
 
